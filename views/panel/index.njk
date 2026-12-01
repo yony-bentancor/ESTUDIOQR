@@ -283,7 +283,7 @@
   <div class="grid2">
     <section>
       <h2>Herramientas · Marcar mis dispositivos</h2>
-      <p class="nota">Abrí cada link desde tu celular y tu computadora (una sola vez por sitio y navegador). Desde ese momento tus entradas quedan marcadas como tuyas. No compartas estos links. Si entrás a Estudio QR con este panel abierto, también te reconoce.</p>
+      <p class="nota"><strong>Ya no hace falta para el uso diario:</strong> mientras tengas este panel abierto (o un dispositivo marcado), las visitas que salen de tu misma conexión en las 3 horas cercanas se toman como tuyas, y tus dispositivos se reconocen solos cuando coinciden en dos conexiones distintas. Si alguna persona aparece como tuya y no lo es, tocá «No soy yo» en la lista de visitantes. Estos links sirven para marcar de entrada un navegador (por ejemplo el celular con datos móviles). No los compartas.</p>
       <div class="links">
         {% for l in linksDueno %}<div><span>{{ l.nombre }}</span><span class="acciones"><a class="btn mini" href="{{ l.marcar }}" target="_blank" rel="noopener">Marcar este navegador</a><a class="btn mini claro" href="{{ l.desmarcar }}" target="_blank" rel="noopener">Desmarcar</a></span></div>{% endfor %}
       </div>

@@ -12,6 +12,7 @@ const store = require('./store');
 const { ubicar } = require('./geo');
 const { interpretar, origenDe } = require('./ua');
 const SITIOS = require('./sitios');
+const { reconocerPropias } = require('./propias');
 
 const PANEL_RUTA = '/' + String(process.env.PANEL_RUTA || 'panel-privado-qr').replace(/^\/+|\/+$/g, '');
 const USUARIO = String(process.env.PANEL_USUARIO || 'admin').trim().toLowerCase();
@@ -166,13 +167,14 @@ panel.post('/visitante', async (req, res, next) => {
     const config = await store.leerConfig();
     const duenos = new Set(config.ownerVids || []);
     const aliases = { ...(config.aliases || {}) };
-    if (req.body.accion === 'soyyo') duenos.add(vid);
-    if (req.body.accion === 'noesmio') duenos.delete(vid);
+    const noDuenos = new Set(config.notOwnerVids || []);
+    if (req.body.accion === 'soyyo') { duenos.add(vid); noDuenos.delete(vid); }
+    if (req.body.accion === 'noesmio') { duenos.delete(vid); noDuenos.add(vid); }
     if (req.body.accion === 'nombre') {
       const nombre = limpiar(req.body.nombre, 40).trim();
       if (nombre) aliases[vid] = nombre; else delete aliases[vid];
     }
-    await store.guardarConfig({ ...config, ownerVids: [...duenos], aliases });
+    await store.guardarConfig({ ...config, ownerVids: [...duenos], notOwnerVids: [...noDuenos], aliases });
     res.redirect(PANEL_RUTA + (req.body.volver || ''));
   } catch (e) { next(e); }
 });
@@ -249,9 +251,9 @@ async function armarPanel(req, sesion) {
   const config = await store.leerConfig();
   const duenos = new Set(config.ownerVids || []);
   const aliases = config.aliases || {};
-  const esMio = (v) => v.yo || duenos.has(v.vid);
-
   const todas = (await store.buscar(desde, hasta)).sort((a, b) => b.ts - a.ts);
+  // Tus visitas: las marcadas + las que llegaron desde tu misma conexión en las horas cercanas (ver propias.js).
+  const esMio = reconocerPropias(todas, duenos, undefined, new Set(config.notOwnerVids || []));
   const base = todas.filter((v) => (bots === 'mostrar' || !v.bot) && (!sitio || v.site === sitio));
   const visitas = base.filter((v) => (mios === 'mostrar' ? true : mios === 'solo' ? esMio(v) : !esMio(v)));
   const ajenas = base.filter((v) => !esMio(v));
