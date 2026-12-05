@@ -28,5 +28,5 @@ Cuando no quedan pendientes, se crean temas nuevos siguiendo la misma mezcla, si
 - [x] 2026-11-24 · oferta · sistema-gestion · ¿Seguís usando planillas? Un sistema de gestión a medida ordena tu negocio
 - [x] 2026-11-28 · consejo · tienda-online · Vender online sin pagar comisiones a terceros: tienda propia con panel de administración
 - [x] 2026-12-01 · proyecto · alternativa · Alternativa: plataforma de terapias y bienestar en Uruguay (masajes, yoga, reiki, acupuntura y más). Buscador, categorías, especialistas que ofrecen sus servicios, cuentas por rol, precios finales, horarios y reseñas. OJO: hoy es un sitio de DEMOSTRACIÓN con datos de prueba; presentarlo como plataforma desarrollada, sin afirmar que tiene especialistas, usuarios o cifras reales · url: alternativas-1c4c4edd0605.herokuapp.com · captura: sí
-- [ ] consejo · proceso · Cómo trabajamos: conversación, propuesta, desarrollo, lanzamiento y soporte
+- [x] 2026-12-05 · consejo · proceso · Cómo trabajamos: conversación, propuesta, desarrollo, lanzamiento y soporte
 - [ ] oferta · inmobiliarias · Para inmobiliarias: gestor de propiedades + portal + QR en cada cartel
