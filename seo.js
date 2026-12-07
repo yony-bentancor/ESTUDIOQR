@@ -75,7 +75,7 @@ Estudio QR es un estudio de desarrollo digital con base en ${SITIO.ciudad}, Urug
 - [QPROPIEDADES – Gestor de propiedades](${links.qpropiedades}): sistema para administrar propiedades, inquilinos y seguimiento de incidencias.
 - [QCASA – Inmobiliaria](${links.qcasa}): portal inmobiliario para publicar propiedades.
 - [Dulce 29](https://dulce29.com.uy/): sitio web con tienda y panel de administración.
-- [Club Relámpago](https://relampago-cbb2642c1c45.herokuapp.com/): sitio web institucional de un club.
+- [Club Relámpago](https://relampago-cbb2642c1c45.herokuapp.com/): proyecto de sitio web institucional y sistema de gestión para un club de baby fútbol (todavía sin dominio propio).
 - [Laboratorio Arcade](${base}/arcade): juegos 2D que se juegan en el navegador: La Mala Leche (plataformas), La Mala Leche 2 (plataformas, vuelta al mundo) y Furia Callejera (peleas).
 - [Alternativa](${links.alternativa}): sitio web.
 
@@ -98,7 +98,7 @@ function datosEstructurados(links) {
     ['Gestor de propiedades QPROPIEDADES', links.qpropiedades],
     ['Inmobiliaria QCASA', links.qcasa],
     ['Sitio web Dulce 29', 'https://dulce29.com.uy/'],
-    ['Sitio web Club Relámpago', 'https://relampago-cbb2642c1c45.herokuapp.com/'],
+    ['Proyecto Club Relámpago', 'https://relampago-cbb2642c1c45.herokuapp.com/'],
     ['Laboratorio Arcade (juegos online)', `${SITIO.url}/arcade`],
     ['Sitio web Alternativa', links.alternativa]
   ];
