@@ -481,6 +481,13 @@ body.eqr-modal-open{overflow:hidden}
   transform:scaleX(var(--p,0));transform-origin:left center
 }
 .eqr-film-steps li.is-active i::after{background:var(--gold)}
+@media(min-width:1181px){
+  .eqr-film{justify-self:start;width:min(100%,580px);margin-left:-2vw}
+  .eqr-film-frame{width:100%}
+}
+@media(min-width:1600px){
+  .eqr-film{width:min(100%,660px)}
+}
 @media(max-width:1180px){
   .eqr-film-frame{width:min(100%,520px)}
 }
