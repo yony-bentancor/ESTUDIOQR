@@ -65,6 +65,7 @@ const staticOptions={maxAge:process.env.NODE_ENV==='production'?'7d':0,etag:true
 app.use('/css',express.static(path.join(__dirname,'public/css'),staticOptions));
 app.use('/js',express.static(path.join(__dirname,'public/js'),staticOptions));
 app.use('/img',express.static(path.join(__dirname,'public/img'),staticOptions));
+app.use('/video',express.static(path.join(__dirname,'public/video'),staticOptions));
 
 // Estadísticas: script /t.js, recolector /t/collect y panel privado (PANEL_RUTA, sin enlaces públicos).
 // El panel y el contador nunca deben aparecer en buscadores.

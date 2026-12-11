@@ -213,3 +213,56 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initMobileNav,{once:true});
   else initMobileNav();
 })();
+
+// Animación QR: avanza las etapas al ritmo del video y lo pausa fuera de pantalla
+(function(){
+  function initFilm(){
+    const film=document.querySelector('[data-eqr-film]');
+    if(!film) return;
+    const video=film.querySelector('[data-eqr-video]');
+    const frame=film.querySelector('.eqr-film-frame');
+    const buttons=[...film.querySelectorAll('[data-at]')];
+    const marks=buttons.map(b=>+b.dataset.at);
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf=0,visible=false,current=-1;
+
+    function sync(){
+      const t=video.currentTime||0, d=video.duration||18.17;
+      let k=0;
+      marks.forEach((m,j)=>{if(t>=m) k=j});
+      if(k!==current){
+        current=k;
+        buttons.forEach((b,j)=>b.parentNode.classList.toggle('is-active',j===k));
+      }
+      const end=k+1<marks.length?marks[k+1]:d;
+      buttons.forEach((b,j)=>{
+        const p=j<k?1:j>k?0:Math.min(1,Math.max(0,(t-marks[k])/(end-marks[k])));
+        b.style.setProperty('--p',p.toFixed(3));
+      });
+      frame.classList.toggle('is-scan',t<1.6||t>d-1.1);
+    }
+    function loop(){sync();raf=requestAnimationFrame(loop)}
+    function play(){
+      if(reduce.matches||!visible||document.hidden) return;
+      const p=video.play();
+      if(p&&p.catch) p.catch(()=>{});
+      cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+    }
+    function stop(){video.pause();cancelAnimationFrame(raf)}
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;visible?play():stop()},{threshold:.15}).observe(frame);
+    }else{visible=true;play()}
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():play());
+    if(reduce.addEventListener) reduce.addEventListener('change',()=>reduce.matches?stop():play());
+
+    buttons.forEach((b,j)=>b.addEventListener('click',()=>{
+      try{video.currentTime=marks[j]+.05}catch(e){}
+      if(reduce.matches){sync()}else play();
+    }));
+    video.addEventListener('seeked',sync);
+    frame.classList.add('is-scan');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initFilm,{once:true});
+  else initFilm();
+})();

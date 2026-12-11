@@ -1,7 +1,7 @@
 {% extends 'layouts/base.njk' %}
 
 {% block body %}
-  <link rel="stylesheet" href="/css/ecosistema.css?v=54">
+  <link rel="stylesheet" href="/css/ecosistema.css?v=55">
 
   <main class="eqr">
     <header class="eqr-header">
@@ -77,70 +77,24 @@
         </nav>
       </div>
 
-      <div class="eqr-showcase" data-eqr-showcase>
-        <div class="eqr-track">
-
-          <button class="eqr-stage is-active" type="button" data-stage="scan">
-            <div class="eqr-visual eqr-visual-scan">
-              <span class="eqr-corner c1"></span>
-              <span class="eqr-corner c2"></span>
-              <span class="eqr-corner c3"></span>
-              <span class="eqr-corner c4"></span>
-              <div class="eqr-qr" data-qr="scan"></div>
-            </div>
-            <strong>ESCANEÁ</strong>
-            <small>IDEAS EN MOVIMIENTO</small>
-          </button>
-
-          <span class="eqr-arrow">→</span>
-
-          <button class="eqr-stage" type="button" data-stage="connect">
-            <div class="eqr-visual">
-              <div class="eqr-particle-field" data-qr="connect"></div>
-            </div>
-            <strong>CONECTA</strong>
-            <small>&nbsp;</small>
-          </button>
-
-          <span class="eqr-arrow">→</span>
-
-          <button class="eqr-stage" type="button" data-stage="create">
-            <div class="eqr-visual">
-              <div class="eqr-wave" data-qr="create"></div>
-            </div>
-            <strong>CREA</strong>
-            <small>&nbsp;</small>
-          </button>
-
-          <span class="eqr-arrow">→</span>
-
-          <button class="eqr-stage" type="button" data-stage="transform">
-            <div class="eqr-visual">
-              <div class="eqr-orb" data-qr="transform"></div>
-            </div>
-            <strong>TRANSFORMA</strong>
-            <small>&nbsp;</small>
-          </button>
-
-          <span class="eqr-arrow">→</span>
-
-          <button class="eqr-stage" type="button" data-stage="boost">
-            <div class="eqr-visual">
-              <div class="eqr-stack" data-qr="boost"></div>
-            </div>
-            <strong>IMPULSA</strong>
-            <small>&nbsp;</small>
-          </button>
-
+      <div class="eqr-showcase eqr-film" data-eqr-film>
+        <div class="eqr-film-frame">
+          <span class="eqr-corner c1"></span>
+          <span class="eqr-corner c2"></span>
+          <span class="eqr-corner c3"></span>
+          <span class="eqr-corner c4"></span>
+          <video class="eqr-film-video" muted loop playsinline preload="metadata" poster="/img/qr-animacion.webp" aria-hidden="true" tabindex="-1" data-eqr-video>
+            <source src="/video/qr-animacion.mp4" type="video/mp4">
+          </video>
         </div>
 
-        <div class="eqr-dots" aria-hidden="true">
-          <i class="active"></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </div>
+        <ol class="eqr-film-steps" aria-label="Cómo trabajamos">
+          <li class="is-active"><button type="button" data-at="0"><strong>ESCANEÁ</strong><i></i></button></li>
+          <li><button type="button" data-at="2.5"><strong>CONECTA</strong><i></i></button></li>
+          <li><button type="button" data-at="5"><strong>CREA</strong><i></i></button></li>
+          <li><button type="button" data-at="8.5"><strong>TRANSFORMA</strong><i></i></button></li>
+          <li><button type="button" data-at="11.5"><strong>IMPULSA</strong><i></i></button></li>
+        </ol>
       </div>
     </section>
 
@@ -207,6 +161,6 @@
     </section>
   </div>
 
-  <script src="/js/ecosistema.js?v=53" defer></script>
+  <script src="/js/ecosistema.js?v=54" defer></script>
   <script src="/js/contacto-modal.js?v=2" defer></script>
 {% endblock %}
