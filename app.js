@@ -23,7 +23,8 @@ app.locals.links={
   // Laboratorio Arcade: sin URL el juego aparece como «Muy pronto».
   lamalaleche:process.env.LAMALALECHE_URL||'https://still-hat-f113.yonybentancor.workers.dev/',
   lamalaleche2:process.env.LAMALALECHE2_URL||'https://lamalaleche2.yonybentancor.workers.dev/',
-  furia:process.env.FURIA_URL||'https://furia-callejera.yonybentancor.workers.dev/'
+  furia:process.env.FURIA_URL||'https://furia-callejera.yonybentancor.workers.dev/',
+  blackout:process.env.BLACKOUT_URL||'/arcade/blackout'
 };
 // Juegos del Laboratorio Arcade (/arcade)
 const juegos=()=>[
@@ -32,7 +33,9 @@ const juegos=()=>[
   {nombre:'La Mala Leche 2',genero:'Plataformas · Vuelta al mundo',color:'#e5c35a',url:app.locals.links.lamalaleche2,imagen:'/img/arcade/la-mala-leche-2.jpg',
     texto:'La botella sale a recorrer el mundo: Estados Unidos, España, Francia, Italia y más, con humor sobre los problemas de cada país.'},
   {nombre:'Furia Callejera',genero:'Peleas 2D',color:'#e5533d',url:app.locals.links.furia,imagen:'/img/arcade/furia-callejera.jpg',
-    texto:'Juego de peleas con luchadores exagerados, poderes propios, combos y finales espectaculares. Ganá y pasá al siguiente rival.'}
+    texto:'Juego de peleas con luchadores exagerados, poderes propios, combos y finales espectaculares. Ganá y pasá al siguiente rival.'},
+  {nombre:'Blackout',genero:'Rompecabezas · Conectar cables',color:'#ffd66b',url:app.locals.links.blackout,imagen:'/img/arcade/blackout.jpg',
+    texto:'Se cortó la luz en la ciudad. Girá los cables enterrados bajo la calle hasta que la corriente llegue a todos los edificios y el barrio vuelva a encenderse.'}
 ].map(j=>({...j,imagen:require('fs').existsSync(path.join(__dirname,'public',j.imagen))?j.imagen:null}));
 
 app.set('trust proxy',1);
@@ -80,8 +83,13 @@ app.use(crearRouterSeo(app.locals.links));
 
 app.get('/',(req,res)=>res.render('home.njk',{title:'Estudio QR',pageTitle:'Estudio QR · Desarrollo web y software a medida en Montevideo, Uruguay'}));
 app.get('/arcade',(req,res)=>{
-  res.locals.metaDescription='Laboratorio Arcade de Estudio QR: juegos 2D hechos en Uruguay que se juegan en el navegador. La Mala Leche, La Mala Leche 2 y Furia Callejera.';
+  res.locals.metaDescription='Laboratorio Arcade de Estudio QR: juegos 2D hechos en Uruguay que se juegan en el navegador. La Mala Leche, La Mala Leche 2, Furia Callejera y Blackout.';
   res.render('arcade.njk',{title:'Laboratorio Arcade',pageTitle:'Laboratorio Arcade · Juegos online de Estudio QR',juegos:juegos()});
+});
+// Blackout se sirve desde este mismo sitio (un solo archivo HTML)
+app.get(['/arcade/blackout','/arcade/blackout/'],(req,res)=>{
+  res.set('Cache-Control',process.env.NODE_ENV==='production'?'public, max-age=3600':'no-cache');
+  res.sendFile(path.join(__dirname,'public/juegos/blackout/index.html'));
 });
 // Enlaces viejos del repo unificado: se mandan al proyecto que corresponde.
 app.get(['/qpropiedades','/alta','/seguimiento','/ingresar'],(req,res)=>res.redirect(301,app.locals.links.qpropiedades));
