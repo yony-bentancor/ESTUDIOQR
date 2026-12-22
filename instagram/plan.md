@@ -33,6 +33,6 @@ Cuando no quedan pendientes, se crean temas nuevos siguiendo la misma mezcla, si
 - [x] 2026-12-12 · proyecto · laboratorio-arcade · Laboratorio Arcade: página de juegos del estudio en estudioqr.com.uy/arcade ("Juegos hechos en casa"). Juegos 2D que corren en el navegador, sin instalar nada; se juegan con teclado, joystick o tocando la pantalla, según el juego. Incluye La Mala Leche, La Mala Leche 2, Furia Callejera y Blackout · url: estudioqr.com.uy/arcade · captura: sí
 - [x] 2026-12-15 · consejo · celular · Tu web tiene que andar bien en el celular: textos legibles, botones fáciles de tocar, carga rápida y WhatsApp a un toque
 - [x] 2026-12-19 · proyecto · furia-callejera · Furia Callejera: juego de peleas 2D en el navegador, con luchadores exagerados, poderes propios, combos y finales espectaculares; ganás y pasás al siguiente rival · url: furia-callejera.yonybentancor.workers.dev
-- [ ] oferta · reservas · Agenda y reservas online a medida: que tus clientes reserven turno desde la web, sin ida y vuelta de mensajes
+- [x] 2026-12-22 · oferta · reservas · Agenda y reservas online a medida: que tus clientes reserven turno desde la web, sin ida y vuelta de mensajes
 - [ ] proyecto · blackout · Blackout: rompecabezas de conectar cables. Se cortó la luz en la ciudad y hay que girar los cables bajo la calle hasta que la corriente llegue a todos los edificios · url: estudioqr.com.uy/arcade/blackout
 - [ ] consejo · dominio-propio · Dominio propio (.com.uy) y correo con tu nombre: más confianza que un @gmail y una dirección fácil de recordar
