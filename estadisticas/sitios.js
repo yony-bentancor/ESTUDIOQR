@@ -8,7 +8,8 @@ const SITIOS = {
   lamalaleche: { nombre: 'La Mala Leche', url: process.env.LAMALALECHE_URL || 'https://still-hat-f113.yonybentancor.workers.dev/' },
   lamalaleche2: { nombre: 'La Mala Leche 2', url: process.env.LAMALALECHE2_URL || 'https://lamalaleche2.yonybentancor.workers.dev/' },
   furia: { nombre: 'Furia Callejera', url: process.env.FURIA_URL || 'https://furia-callejera.yonybentancor.workers.dev/' },
-  alternativa: { nombre: 'Alternativa', url: process.env.ALTERNATIVA_URL || 'https://alternativa.estudioqr.com.uy/' }
+  alternativa: { nombre: 'Alternativa', url: process.env.ALTERNATIVA_URL || 'https://alternativa.estudioqr.com.uy/' },
+  belen: { nombre: 'Belén Sagasti', url: process.env.BELEN_URL || 'https://belen.estudioqr.com.uy/' }
 };
 
 module.exports = SITIOS;
