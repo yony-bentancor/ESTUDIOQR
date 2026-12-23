@@ -17,9 +17,9 @@ const {SITIO,crearRouterSeo,datosEstructurados}=require('./seo');
 const app=express();
 const PORT=process.env.PORT||3000;
 app.locals.links={
-  qpropiedades:process.env.QPROPIEDADES_URL||'https://qpropiedades-810f06568918.herokuapp.com/',
-  qcasa:process.env.QCASA_URL||'https://qcasa-e445db3b49f9.herokuapp.com/qcasa',
-  alternativa:process.env.ALTERNATIVA_URL||'https://alternativas-1c4c4edd0605.herokuapp.com/',
+  qpropiedades:process.env.QPROPIEDADES_URL||'https://qpropiedades.estudioqr.com.uy/',
+  qcasa:process.env.QCASA_URL||'https://qcasa.estudioqr.com.uy/qcasa',
+  alternativa:process.env.ALTERNATIVA_URL||'https://alternativa.estudioqr.com.uy/',
   // Laboratorio Arcade: sin URL el juego aparece como «Muy pronto».
   lamalaleche:process.env.LAMALALECHE_URL||'https://still-hat-f113.yonybentancor.workers.dev/',
   lamalaleche2:process.env.LAMALALECHE2_URL||'https://lamalaleche2.yonybentancor.workers.dev/',

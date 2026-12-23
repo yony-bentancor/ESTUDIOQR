@@ -23,8 +23,8 @@ Abrí http://localhost:3000
 | Variable | Para qué | Ejemplo |
 |---|---|---|
 | `PORT` | Puerto local | `3000` |
-| `QPROPIEDADES_URL` | Botón «Gestor de propiedades» | `https://qpropiedades.herokuapp.com` |
-| `QCASA_URL` | Botón «Inmobiliaria» | `https://qcasa.herokuapp.com/qcasa` |
+| `QPROPIEDADES_URL` | Botón «Gestor de propiedades» | `https://qpropiedades.estudioqr.com.uy` |
+| `QCASA_URL` | Botón «Inmobiliaria» | `https://qcasa.estudioqr.com.uy/qcasa` |
 
 En Heroku: `heroku config:set QPROPIEDADES_URL=... QCASA_URL=...`
 
