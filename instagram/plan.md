@@ -35,4 +35,4 @@ Cuando no quedan pendientes, se crean temas nuevos siguiendo la misma mezcla, si
 - [x] 2026-12-19 · proyecto · furia-callejera · Furia Callejera: juego de peleas 2D en el navegador, con luchadores exagerados, poderes propios, combos y finales espectaculares; ganás y pasás al siguiente rival · url: furia-callejera.yonybentancor.workers.dev
 - [x] 2026-12-22 · oferta · reservas · Agenda y reservas online a medida: que tus clientes reserven turno desde la web, sin ida y vuelta de mensajes
 - [x] 2026-12-26 · proyecto · blackout · Blackout: rompecabezas de conectar cables. Se cortó la luz en la ciudad y hay que girar los cables bajo la calle hasta que la corriente llegue a todos los edificios · url: estudioqr.com.uy/arcade/blackout
-- [ ] consejo · dominio-propio · Dominio propio (.com.uy) y correo con tu nombre: más confianza que un @gmail y una dirección fácil de recordar
+- [x] 2026-12-29 · consejo · dominio-propio · Dominio propio (.com.uy) y correo con tu nombre: más confianza que un @gmail y una dirección fácil de recordar
