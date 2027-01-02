@@ -36,3 +36,9 @@ Cuando no quedan pendientes, se crean temas nuevos siguiendo la misma mezcla, si
 - [x] 2026-12-22 · oferta · reservas · Agenda y reservas online a medida: que tus clientes reserven turno desde la web, sin ida y vuelta de mensajes
 - [x] 2026-12-26 · proyecto · blackout · Blackout: rompecabezas de conectar cables. Se cortó la luz en la ciudad y hay que girar los cables bajo la calle hasta que la corriente llegue a todos los edificios · url: estudioqr.com.uy/arcade/blackout
 - [x] 2026-12-29 · consejo · dominio-propio · Dominio propio (.com.uy) y correo con tu nombre: más confianza que un @gmail y una dirección fácil de recordar
+- [x] 2027-01-02 · proyecto · la-mala-leche-2 · La Mala Leche 2: juego de plataformas 2D en el navegador, parte del Laboratorio Arcade. La botella sale a recorrer el mundo (Estados Unidos, España, Francia, Italia y más), con humor sobre los problemas de cada país · url: lamalaleche2.yonybentancor.workers.dev
+- [ ] consejo · antes-de-contratar · Antes de contratar una web, preguntá: ¿el dominio queda a tu nombre?, ¿podés cambiar textos y fotos vos?, ¿quién da soporte después?, ¿se ve bien en el celular?
+- [ ] proyecto · belen-sagasti · Web de Belén Sagasti · url: belen.estudioqr.com.uy · OJO: comprobar en el sitio qué es y qué hace antes de escribir el post (en el repo solo figura en el panel de visitas)
+- [ ] oferta · landing-promo · Una página para tu promo o lanzamiento: una sola página clara, con lo que ofrecés y un botón de WhatsApp, lista para compartir en redes
+- [ ] proyecto · panel-visitas · Panel de visitas propio de Estudio QR: mide las visitas de los sitios del estudio (Dulce 29, QCASA, QPROPIEDADES, juegos y más), muestra quién entró ayer por sitio y tiene bandeja de mensajes · sin cifras de visitas
+- [ ] consejo · web-al-dia · Una web desactualizada espanta clientes: precios, horarios, fotos y datos de contacto siempre al día
